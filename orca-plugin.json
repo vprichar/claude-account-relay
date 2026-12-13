@@ -1,0 +1,89 @@
+{
+  "manifestVersion": 2,
+  "id": "relevo-cuentas",
+  "name": "Account relay for Claude",
+  "version": "0.4.0",
+  "description": "When Claude Code shows its usage-limit message, switches new chats to your other managed Claude account in Orca and shows a notice. Dry run by default; never types into terminals.",
+  "license": "MIT",
+  "repository": "TODO: https://github.com/OWNER/REPO",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "events": [
+      {
+        "on": "agent.status.changed"
+      }
+    ],
+    "settings": [
+      {
+        "key": "enabled",
+        "type": "boolean",
+        "default": false,
+        "title": "Switch accounts for real",
+        "description": "Off = dry run: only logs and notifies what it would do."
+      },
+      {
+        "key": "orcaPath",
+        "type": "string",
+        "default": "",
+        "title": "Path to the orca CLI",
+        "description": "Empty = the CLI inside Orca.app."
+      },
+      {
+        "key": "accountA",
+        "type": "string",
+        "default": "",
+        "title": "Account A ID (optional)",
+        "description": "Only needed when Orca lists more than two managed Claude accounts. Set both A and B to pin the two accounts to relay between. Use IDs from `orca account list`, not emails."
+      },
+      {
+        "key": "accountB",
+        "type": "string",
+        "default": "",
+        "title": "Account B ID (optional)",
+        "description": "See Account A ID."
+      },
+      {
+        "key": "lockPath",
+        "type": "string",
+        "default": "",
+        "title": "Lock directory (optional)",
+        "description": "Empty = no lock check. If set, a directory holding a pid file: while that process is alive, accounts are not switched. For coordinating with an autonomous process of your own."
+      },
+      {
+        "key": "cooldownSeconds",
+        "type": "number",
+        "default": 600,
+        "title": "Seconds between repeats of the same notice"
+      },
+      {
+        "key": "language",
+        "type": "string",
+        "default": "en",
+        "title": "Notice language",
+        "description": "en (English) or es (Spanish). Anything else falls back to en."
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "agent:read"
+    },
+    {
+      "kind": "terminal:read"
+    },
+    {
+      "kind": "notifications:show"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "storage:own"
+    }
+  ]
+}
