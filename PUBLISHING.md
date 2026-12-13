@@ -87,3 +87,7 @@ there. Not applicable unless Stably invites it.
 - How quickly a tag appears in the community directory, and whether the `orca-plugin` topic plus a tag is enough on its own.
 - Whether `orca plugin release-entry` accepts the `TODO` placeholder in `repository` for a real release (it did in the local run, see the report).
 - The canonical directory domain (`onorca.dev` vs `orca.dev`): both appear in the docs.
+
+## Still to do by hand
+
+- Add an icon and set the GitHub "Social preview" image (Settings, Social preview). GitHub only allows uploading it manually. The logo is not chosen yet and nothing was generated.
