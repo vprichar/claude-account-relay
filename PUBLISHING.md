@@ -91,3 +91,8 @@ there. Not applicable unless Stably invites it.
 ## Still to do by hand
 
 - Add an icon and set the GitHub "Social preview" image (Settings, Social preview). GitHub only allows uploading it manually. The logo is not chosen yet and nothing was generated.
+
+## Status (2026-12-13)
+
+- Repo public, topic `orca-plugin` set, tag `v0.4.0` and GitHub release published.
+- Directory check right after publishing: `https://www.onorca.dev/plugins/vprichar/claude-account-relay` redirects to `https://orca.dev/plugins/...`, which renders "404: This page could not be found." (HTTP 200). Not listed yet; recheck later. `orca.dev` is the canonical domain.
