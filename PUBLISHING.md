@@ -8,7 +8,7 @@ docs in `stablyai/orca` (`docs/reference/plugin-authoring.md`, `plugin-catalog.m
 ## 0. Decide before anything else
 
 - **[HUMAN]** Which GitHub user or organization owns the repository. Orca derives the publisher from the repository owner
-  (install key `<owner>.relevo-cuentas`); the manifest `publisher` field is deprecated and is deliberately left out.
+  (install key `vprichar.claude-account-relay`); the manifest `publisher` field is deprecated and is deliberately left out.
   Owners named `stablyai`, `official`, `anthropic`, `openai`, `github` or starting with `orca` are reserved.
 - **[HUMAN]** Repository name and visibility (public is needed for the community listing and for installs without credentials).
 - **[HUMAN]** Whether to keep the id `relevo-cuentas` (Spanish) or rename it. Renaming changes the install key.
@@ -16,7 +16,7 @@ docs in `stablyai/orca` (`docs/reference/plugin-authoring.md`, `plugin-catalog.m
 
 ## 1. Prepare the manifest
 
-- **[HUMAN]** Replace `"repository": "TODO: https://github.com/OWNER/REPO"` in `orca-plugin.json` with the real repository URL.
+- **[HUMAN]** Replace `"repository": "TODO: https://github.com/vprichar/claude-account-relay"` in `orca-plugin.json` with the real repository URL.
   The validator accepts any string there, so it will not warn you if you forget.
 - Optional: add `homepage` (https only) and `author` (an object, not a string).
 - `license` is `MIT` and `LICENSE` is present, as the review policy requires them to match.
@@ -25,7 +25,7 @@ docs in `stablyai/orca` (`docs/reference/plugin-authoring.md`, `plugin-catalog.m
 ## 2. Create the repository  **[HUMAN]**
 
 ```sh
-gh repo create OWNER/REPO --public --source . --push      # creates a repo: a human decision
+gh repo create vprichar/claude-account-relay --public --source . --push      # creates a repo: a human decision
 ```
 
 ## 3. Validate, commit, tag
@@ -47,8 +47,8 @@ makes Orca (and the community listing) treat a commit as version `v0.4.0`.
 Confirmed in `orca plugin install --help`:
 
 ```sh
-orca plugin install OWNER/REPO               # newest vX.Y.Z tag, else the default branch; pinned to the exact commit
-orca plugin install OWNER/REPO@v0.4.0        # a specific tag
+orca plugin install vprichar/claude-account-relay               # newest vX.Y.Z tag, else the default branch; pinned to the exact commit
+orca plugin install vprichar/claude-account-relay@v0.4.0        # a specific tag
 ```
 
 Because the plugin runs code (`trusted-worker`), the first run fails with `approval_required`, lists what it would be
@@ -61,9 +61,9 @@ Per `stablyai/orca-plugins/CONTRIBUTING.md`, community plugins live in the autho
 automatically; do NOT open a PR adding a community plugin to `stablyai/orca-plugins` (it will be closed).
 
 1. Repository is public.
-2. **[HUMAN]** Add the topic: `gh repo edit OWNER/REPO --add-topic orca-plugin`.
+2. **[HUMAN]** Add the topic: `gh repo edit vprichar/claude-account-relay --add-topic orca-plugin`.
 3. Push a `vX.Y.Z` tag (step 3).
-4. Check status at `https://www.onorca.dev/plugins/OWNER/REPO` (the docs also mention `orca.dev/plugins/...`; use whichever resolves).
+4. Check status at `https://www.onorca.dev/plugins/vprichar/claude-account-relay` (the docs also mention `orca.dev/plugins/...`; use whichever resolves).
 
 Listing rules (`plugin-listing-policy.md`): free to install and use, no impersonation, no obfuscated or minified-to-hide
 code, no tracking or data collection, no explicit content. The community catalog records the numeric owner and repository

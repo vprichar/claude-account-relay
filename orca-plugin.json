@@ -1,11 +1,11 @@
 {
   "manifestVersion": 2,
-  "id": "relevo-cuentas",
+  "id": "claude-account-relay",
   "name": "Account relay for Claude",
   "version": "0.4.0",
   "description": "When Claude Code shows its usage-limit message, switches new chats to your other managed Claude account in Orca and shows a notice. Dry run by default; never types into terminals.",
   "license": "MIT",
-  "repository": "TODO: https://github.com/OWNER/REPO",
+  "repository": "https://github.com/vprichar/claude-account-relay",
   "engines": {
     "orca": ">=1.4.248"
   },

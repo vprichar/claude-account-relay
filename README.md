@@ -31,7 +31,7 @@ The plugin refuses to select any ID outside the pair, whatever its inputs.
 Requires an Orca version with plugin support (`>=1.4.248`).
 
 ```sh
-orca plugin install OWNER/REPO            # newest vX.Y.Z tag; use OWNER/REPO@v0.4.0 to pin
+orca plugin install vprichar/claude-account-relay            # newest vX.Y.Z tag; use vprichar/claude-account-relay@v0.4.0 to pin
 ```
 
 Orca shows the permissions and a fingerprint and asks you to re-run with `--approve <fingerprint>`.
@@ -87,7 +87,7 @@ orca plugin test .        # decision rules, lock, CLI parsing and the whole work
 ## Uninstall
 
 ```sh
-orca plugin uninstall OWNER.relevo-cuentas   # key = <repo owner>.<plugin id>; see `orca plugin list`
+orca plugin uninstall vprichar.claude-account-relay   # key = <repo owner>.<plugin id>; see `orca plugin list`
 orca plugin dev unload <path>             # development folder (the folder stays on disk)
 ```
 
